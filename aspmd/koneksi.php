@@ -9,9 +9,7 @@ $database ="db_spmb";
 $koneksi = mysqli_connect($host, $username, $pasword, $database);
 
 // informasi terkait koneksi
-If(!$koneksi){
-    die("koneksi gagal : mysqli_connect_error()");
+if(!$koneksi){
+    die("koneksi gagal : " . mysqli_connect_error());
 }
-
-echo "p"
 ?>

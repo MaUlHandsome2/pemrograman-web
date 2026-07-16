@@ -18,6 +18,8 @@ if ($_SESSION['peran'] != 'pelamar') {
     exit;
 }
 
+$username = $_SESSION['username'] ?? '';
+
 // Proses registrasi
 if (isset($_POST['tbl_registrasi'])) {
     $hasil = registrasi($_POST);
@@ -34,7 +36,20 @@ if (isset($_POST['tbl_registrasi'])) {
     }
 }
 
-$username = $_SESSION['username'];
+if (isset($_POST['hapus_registrasi'])) {
+    $hasilHapus = hapusRegistrasi($username);
+
+    if ($hasilHapus > 0) {
+        echo "<script>
+                alert('Data registrasi berhasil dihapus.');
+                document.location.href='registrasi.php';
+              </script>";
+    } else {
+        echo "<script>
+                alert('Data registrasi tidak ditemukan atau gagal dihapus.');
+              </script>";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -45,6 +60,7 @@ $username = $_SESSION['username'];
     <title>Registrasi Siswa Baru</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
         body{
@@ -59,6 +75,36 @@ $username = $_SESSION['username'];
 
         .navbar{
             box-shadow:0 3px 10px rgba(0,0,0,.2);
+        }
+
+        .btn-lg {
+            font-weight: 600;
+            padding: 12px 20px;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+            color: white;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            border-radius: 10px;
+        }
+
+        .alert-success strong {
+            color: #155724;
+        }
+
+        .alert-success small {
+            color: #155724;
         }
     </style>
 </head>
@@ -129,7 +175,7 @@ $username = $_SESSION['username'];
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Tempat Lahir</label>
-                        <input type="text" name="tempatLahir" class="form-control">
+                        <input type="text" name="tempatLahir" class="form-control"> 
                     </div>
 
                     <div class="col-md-6 mb-3">
@@ -187,12 +233,75 @@ $username = $_SESSION['username'];
                     Registrasi
                 </button>
 
+
+                <!-- tabel orangtua -->
+                 <div class="col-12 mt-4">
+                    <h4>Data Orang Tua</h4>
+                    <hr>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nama Ayah</label>
+                    <input type="text" name="namaAyah" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Pekerjaan Ayah</label>
+                    <input type="text" name="pekerjaanAyah" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nama Ibu</label>
+                    <input type="text" name="namaIbu" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Pekerjaan Ibu</label>
+                    <input type="text" name="pekerjaanIbu" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Penghasilan Ibu</label>
+                    <input type="number" name="penghasilanIbu" class="form-control">
+                </div>
+
+                <!-- Tombol submit -->
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary" name="tbl_registrasi">
+                        Registrasi
+                    </button>
+                </div>
+   
             </form>
 
             <?php else: ?>
 
-                <div class="alert alert-success">
-                    Anda sudah mengisi formulir pendaftaran.
+                <div class="alert alert-success d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>✓ Registrasi Berhasil</strong><br>
+                        <small>Anda sudah mengisi formulir pendaftaran.</small>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <a href="../edit_registrasi.php" class="btn btn-warning btn-lg w-100">
+                            <i class="bi bi-pencil-square"></i> Edit Data Registrasi
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <form action="" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data registrasi ini?');">
+                            <button type="submit" name="hapus_registrasi" class="btn btn-danger btn-lg w-100">
+                                <i class="bi bi-trash"></i> Hapus Data Registrasi
+                            </button>
+                        </form>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <a href="index.php" class="btn btn-secondary btn-lg w-100">
+                            <i class="bi bi-house"></i> Kembali ke Beranda
+                        </a>
+                    </div>
                 </div>
 
             <?php endif; ?>
@@ -202,6 +311,9 @@ $username = $_SESSION['username'];
     </div>
 
 </div>
+
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
